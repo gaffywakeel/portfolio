@@ -67,11 +67,11 @@ export default function Home() {
         <p className="font-mono text-xs uppercase tracking-[0.22em] text-slate3">Abdulwakeel Abdulgafar</p>
         <p className="mt-4 font-serif text-3xl leading-tight">Software engineer<br />and product designer</p>
         <p className="mt-4 text-sm leading-6 text-slate2">
-          Backend, fintech, Flutter, Laravel, Python and machine learning. Paid to build software since 2021.
+          Backend, fintech, Flutter, Laravel, Python and machine learning.
         </p>
         <p className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-xs text-ink">
           <span className="h-2 w-2 rounded-full bg-cobalt" aria-hidden />
-          Lagos, UTC+1, EU overlap
+          Remote, available worldwide
         </p>
 
         <nav aria-label="Sections" className="mt-10 hidden lg:block">
@@ -112,7 +112,7 @@ export default function Home() {
           <div className="relative">
             <Reveal>
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-slate3">
-                Portfolio, Lagos, Nigeria
+                Portfolio, selected work
               </p>
             </Reveal>
             <h1 className="mt-8 font-serif text-[54px] font-semibold leading-[0.98] tracking-tight sm:text-[84px] lg:text-[104px]">
@@ -144,14 +144,14 @@ export default function Home() {
         <section aria-label="Proof" className="border-y border-line bg-white px-6 py-10 sm:px-10 lg:px-16">
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
             {[
-              { v: 2021, suffix: "", label: "Paid to build software since", raw: true },
+              { v: 3, suffix: "", label: "Product lanes: backend, mobile, ML" },
               { v: 351, suffix: "", label: "Automated tests, fintech platform" },
               { v: 190, suffix: "+", label: "Wallet app commits" },
               { v: 1, suffix: "", label: "Merged open source PR, CI green", pad: 2 },
             ].map((item) => (
               <div key={item.label} className="border-l border-line pl-5">
                 <p className="font-mono text-5xl font-medium tracking-tight lg:text-6xl">
-                  {item.raw ? item.v : <CountUp value={item.v} suffix={item.suffix} pad={item.pad ?? 0} />}
+                  <CountUp value={item.v} suffix={item.suffix} pad={item.pad ?? 0} />
                 </p>
                 <p className="mt-3 max-w-[180px] text-sm leading-5 text-slate2">{item.label}</p>
               </div>
@@ -213,7 +213,7 @@ export default function Home() {
             <Case
               date="2026"
               title="Mark Ollin Ltd"
-              body="Designed and built the website for a Lagos structural diagnostics and NDT engineering firm. Interactive NDT before and after slider, structural health quiz, service pillars, and a conversion focused contact flow built on trust."
+              body="Designed and built the website for a structural diagnostics and NDT engineering firm. Interactive NDT before and after slider, structural health quiz, service pillars, and a conversion focused contact flow built on trust."
               tradeoff="Tradeoff: engineering credibility over decoration. Every section answers one client fear."
               href="https://www.markollinltd.com"
               linkLabel="Visit live site"
@@ -304,8 +304,9 @@ export default function Home() {
           <div className="mt-10 space-y-0">
             {[
               ["2023 to now", "Freelance software developer", "Remote. Fintech, web and mobile products for clients."],
-              ["2025", "Web developer, Electryte Solar", "Contract, Lagos."],
+              ["2025", "Web developer, Electryte Solar", "Contract."],
               ["2022 to now", "Software developer and product designer, Smart Edge Hub", "Remote. Product design and engineering."],
+              ["2021 to 2022", "Frontend developer, Smart Edge Hub", "Interfaces and product builds."],
               ["2022 to 2026", "B.Sc. Computer Science, Federal University Oye-Ekiti", "Final year. Machine learning research project."],
             ].map(([when, role, note]) => (
               <Reveal key={role}>
@@ -346,7 +347,7 @@ export default function Home() {
                 Building something that has to be correct?
               </h2>
               <p className="mt-5 max-w-xl leading-7 text-mist">
-                Backend, fintech, Flutter, or an AI tool with real evaluation. Lagos based, remote, EU overlap.
+                Backend, fintech, Flutter, or an AI tool with real evaluation. Remote, available worldwide.
               </p>
               <div className="mt-9 flex flex-wrap gap-4">
                 <a href="mailto:abdulgafarwakeel@gmail.com" className="rounded-full bg-cobalt px-6 py-3 text-sm font-semibold transition-transform duration-200 hover:-translate-y-0.5">
@@ -359,7 +360,7 @@ export default function Home() {
             </div>
           </Reveal>
           <footer className="mt-10 flex flex-wrap justify-between gap-3 font-mono text-xs text-slate3">
-            <span>Abdulwakeel Abdulgafar, Lagos</span>
+            <span>Abdulwakeel Abdulgafar</span>
             <span>Built with Next.js, no heavy 3D</span>
           </footer>
         </section>
