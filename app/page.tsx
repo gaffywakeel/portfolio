@@ -92,7 +92,6 @@ const WORK: {
   glyph: string;
 }[] = [
   { name: "Shelf Studio 3D", role: "Full room 3D furniture configurator, live price, mobile sheet, saved designs", href: "https://shelf-studio-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#173F35]", glyph: "3D" },
-  { name: "Floor Finder 3D", role: "3D apartment selector, 38 homes, click floors and units, day and dusk, compare, favourites", href: "https://floor-finder-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#6B3410]", glyph: "FF" },
   { name: "Floor Finder 3D", role: "3D apartment selector, open any floor, live availability, compare, guided picks, mobile sheet", href: "https://floor-finder-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#101826]", glyph: "FF" },
   { name: "Finance Reality", role: "20 calculators, 6 tax tools, Simple Mode, saved plans, share graphics, PWA", href: "https://financereality.vercel.app", cats: ["Web", "Design and motion"], tag: "Next.js product", accent: "bg-cobalt", glyph: "FR" },
   { name: "Ledger API", role: "Double entry engine, live demo, docs, append only history, idempotency", href: "https://ledger-api-gaffywakeel.onrender.com", cats: ["Backend"], tag: "Python API", accent: "bg-ink", glyph: "LA" },
@@ -409,7 +408,7 @@ export default function Home() {
             <Case
               date="Dec 2026"
               title="Floor Finder 3D"
-              body="A full screen 3D apartment selector for 38 homes. Click a floor, then a unit, and see available, reserved and sold homes in clear colours. Day and dusk views, filters, side by side compare, favourites and share links, with a mobile bottom sheet so the building keeps the screen. 13 tests, CI green."
+              body="A full screen 3D apartment selector for 38 homes. Click a floor, then a unit, and see available, reserved and sold homes in clear colours. Day and dusk views, filters, side by side compare, favourites and share links, with a mobile bottom sheet so the building keeps the screen. Guided best value picks, search, spec sheet download. 18 tests, CI green."
               tradeoff="Lesson: picking a home starts with place, not a list. The building is the interface, details come after the tap."
               href="https://floor-finder-3d.vercel.app"
               linkLabel="Try the live 3D demo"
@@ -441,29 +440,6 @@ export default function Home() {
                   </div>
                   <p className="mt-5 font-serif text-2xl">Tap a floor. Pick a home.</p>
                   <p className="mt-2 text-sm text-amber-100/80">floor-finder-3d.vercel.app</p>
-                </div>
-              }
-            />
-            <Case
-              date="Dec 2026"
-              title="Floor Finder 3D"
-              body="A 3D apartment selector for a 38 home tower. Open any floor and the floors above lift away, every home in its availability colour. Guided picks for best value and lowest price, search, filters that fade non matches on the building, compare up to three, monthly estimate, spec sheet download and a share link per unit. Day and dusk moods, mobile bottom sheet."
-              tradeoff="Lesson: buyers pick a floor and a view, not a spreadsheet. Availability and price stay visible in the 3D itself."
-              href="https://floor-finder-3d.vercel.app"
-              linkLabel="Try the live 3D selector"
-              visual={
-                <div className="overflow-hidden rounded-3xl bg-ink p-6 text-white shadow-xl shadow-ink/10">
-                  <p className="font-mono text-xs uppercase tracking-widest text-amber-200">Live 3D tower</p>
-                  <div className="mt-6 grid grid-cols-4 gap-2" aria-hidden>
-                    {Array.from({ length: 16 }).map((_, i) => (
-                      <div key={i} className={`h-9 rounded-md ${i % 5 === 0 ? "bg-rose-300/80" : i % 5 === 1 ? "bg-amber-200/90" : "bg-emerald-300/70"}`} />
-                    ))}
-                  </div>
-                  <div className="mt-5 flex gap-4 text-xs text-white/80" aria-hidden>
-                    <span>Available</span><span>Reserved</span><span>Sold</span>
-                  </div>
-                  <p className="mt-4 font-serif text-2xl">Pick your floor in 3D.</p>
-                  <p className="mt-2 text-sm text-white/70">floor-finder-3d.vercel.app</p>
                 </div>
               }
             />
