@@ -93,7 +93,7 @@ const WORK: {
 }[] = [
   { name: "Shelf Studio 3D", role: "Full room 3D furniture configurator, live price, mobile sheet, saved designs", href: "https://shelf-studio-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#173F35]", glyph: "3D" },
   { name: "Floor Finder 3D", role: "3D apartment selector, open any floor, live availability, compare, guided picks, mobile sheet", href: "https://floor-finder-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#101826]", glyph: "FF" },
-  { name: "Ember & Oak 3D", role: "3D restaurant tour with table booking, tap a table in the room, live availability, day and evening moods, mobile sheet", href: "https://ember-oak-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#2A1C11]", glyph: "E&O" },
+  { name: "Ember & Oak 3D", role: "3D restaurant tour with table booking, camera flies to your table, tasting estimate, waitlist, calendar download, mobile sheet", href: "https://ember-oak-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#2A1C11]", glyph: "E&O" },
   { name: "Finance Reality", role: "20 calculators, 6 tax tools, Simple Mode, saved plans, share graphics, PWA", href: "https://financereality.vercel.app", cats: ["Web", "Design and motion"], tag: "Next.js product", accent: "bg-cobalt", glyph: "FR" },
   { name: "Ledger API", role: "Double entry engine, live demo, docs, append only history, idempotency", href: "https://ledger-api-gaffywakeel.onrender.com", cats: ["Backend"], tag: "Python API", accent: "bg-ink", glyph: "LA" },
   { name: "Webhook Delivery Engine", role: "Signed webhooks, retries, replay, dead letters, SSRF guards, 52 tests", href: "https://github.com/gaffywakeel/webhook-delivery-engine", cats: ["Backend"], tag: "Open source", accent: "bg-[#5B3A8E]", glyph: "WH" },
@@ -447,7 +447,7 @@ export default function Home() {
             <Case
               date="Dec 2026"
               title="Ember & Oak 3D"
-              body="A restaurant website built around the room itself. Walk the dining room in 3D, past the bar and the fireplace, then tap the exact table you want. Availability colours update with date, time and party size, window and booth tables carry their own view notes, and booking takes under a minute. Candlelight flickers, pendants glow, bottles line the bar shelves, and day and evening moods change the whole room. Menu, guided tour, shareable table links and a mobile booking sheet. 7 tests, CI green."
+              body="A restaurant website built around the room itself. Walk the dining room in 3D, past the bar, the open kitchen and the fireplace, then tap the exact table you want and the camera flies to it under a light beacon. Embers drift through candlelight, the skyline glows through the windows, and day and evening moods change the whole room. Availability updates with date, time and party size, with a tasting menu estimate, occasion picks, a waitlist for taken tables, calendar download, guided tour, shareable table links and a mobile booking sheet. 10 tests, CI green."
               tradeoff="Lesson: booking should feel like arriving. Let people stand in the room and choose their seat before they commit."
               href="https://ember-oak-3d.vercel.app"
               linkLabel="Walk the room and book a table"
