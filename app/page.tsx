@@ -42,7 +42,7 @@ const SERVICES = [
     title: "Interactive 3D websites",
     body: "Product configurators and showcase sites where 3D helps a buying choice, with price or booking one tap away.",
     stack: ["Three.js", "WebGL", "React Three Fiber", "Next.js"],
-    proof: "Shelf Studio, Floor Finder and Aura One, live",
+    proof: "Shelf Studio, Floor Finder and Ember & Oak, live",
     href: "https://shelf-studio-3d.vercel.app",
   },
   {
@@ -93,7 +93,7 @@ const WORK: {
 }[] = [
   { name: "Shelf Studio 3D", role: "Full room 3D furniture configurator, live price, mobile sheet, saved designs", href: "https://shelf-studio-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#173F35]", glyph: "3D" },
   { name: "Floor Finder 3D", role: "3D apartment selector, open any floor, live availability, compare, guided picks, mobile sheet", href: "https://floor-finder-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#101826]", glyph: "FF" },
-  { name: "Aura One 3D", role: "3D headphone launch page, real materials, lighting moods, cinematic tour, exploded view, live price, mobile sheet", href: "https://hear-aura.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#1B1C22]", glyph: "A1" },
+  { name: "Ember & Oak 3D", role: "3D restaurant tour with table booking, tap a table in the room, live availability, day and evening moods, mobile sheet", href: "https://ember-oak-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#2A1C11]", glyph: "E&O" },
   { name: "Finance Reality", role: "20 calculators, 6 tax tools, Simple Mode, saved plans, share graphics, PWA", href: "https://financereality.vercel.app", cats: ["Web", "Design and motion"], tag: "Next.js product", accent: "bg-cobalt", glyph: "FR" },
   { name: "Ledger API", role: "Double entry engine, live demo, docs, append only history, idempotency", href: "https://ledger-api-gaffywakeel.onrender.com", cats: ["Backend"], tag: "Python API", accent: "bg-ink", glyph: "LA" },
   { name: "Webhook Delivery Engine", role: "Signed webhooks, retries, replay, dead letters, SSRF guards, 52 tests", href: "https://github.com/gaffywakeel/webhook-delivery-engine", cats: ["Backend"], tag: "Open source", accent: "bg-[#5B3A8E]", glyph: "WH" },
@@ -446,25 +446,26 @@ export default function Home() {
             />
             <Case
               date="Dec 2026"
-              title="Aura One 3D"
-              body="A product launch page built around one object. Turn the headphones, open them into an exploded view, then design your pair: model, colour, finish, cushions, extras and engraving, with the price following every choice. Leather, fabric and brushed metal textures are drawn in code, studio softboxes reflect in the shells, and the case, stand and cable join the scene when picked. Lighting moods, a cinematic tour, engraving on the cup and noise particles that fade in silence mode. Designs save on the device and travel in a share link. 7 tests, CI green."
-              tradeoff="Lesson: a launch page should let people touch the product. Every choice shows on the object first, words second."
-              href="https://hear-aura.vercel.app"
-              linkLabel="Try the live 3D launch page"
+              title="Ember & Oak 3D"
+              body="A restaurant website built around the room itself. Walk the dining room in 3D, past the bar and the fireplace, then tap the exact table you want. Availability colours update with date, time and party size, window and booth tables carry their own view notes, and booking takes under a minute. Candlelight flickers, pendants glow, bottles line the bar shelves, and day and evening moods change the whole room. Menu, guided tour, shareable table links and a mobile booking sheet. 7 tests, CI green."
+              tradeoff="Lesson: booking should feel like arriving. Let people stand in the room and choose their seat before they commit."
+              href="https://ember-oak-3d.vercel.app"
+              linkLabel="Walk the room and book a table"
               visual={
-                <div className="overflow-hidden rounded-3xl bg-[#0B0E16] p-6 text-white shadow-xl shadow-ink/10">
-                  <p className="font-mono text-xs uppercase tracking-widest text-amber-200">Silence, shaped by you</p>
-                  <div className="mx-auto mt-7 h-36 w-56 rounded-t-full border-[14px] border-b-0 border-[#2A2C36] relative" aria-hidden>
-                    <div className="absolute -left-8 bottom-0 h-24 w-14 rounded-full bg-[#1B1C22] ring-2 ring-amber-200/70" />
-                    <div className="absolute -right-8 bottom-0 h-24 w-14 rounded-full bg-[#1B1C22] ring-2 ring-amber-200/70" />
-                  </div>
-                  <div className="mt-7 flex items-end justify-center gap-1.5" aria-hidden>
-                    {[14, 26, 40, 22, 48, 30, 18, 38, 24, 12].map((h, i) => (
-                      <span key={i} className={`w-2 rounded-full ${i % 3 === 0 ? "bg-amber-200" : "bg-sky-300/70"}`} style={{ height: h }} />
+                <div className="overflow-hidden rounded-3xl bg-[#171009] p-6 text-white shadow-xl shadow-ink/10">
+                  <p className="font-mono text-xs uppercase tracking-widest text-amber-200">Wood fire kitchen</p>
+                  <div className="mt-7 grid grid-cols-4 gap-3" aria-hidden>
+                    {["W1","W2","M1","B1","M3","P1","W3","P2"].map((t,i)=>(
+                      <div key={t} className={`grid h-16 place-items-center rounded-full border-2 font-mono text-xs ${i%3===2?"border-rose-300/70 text-rose-200":i%3===1?"border-amber-300/80 text-amber-200":"border-emerald-300/80 text-emerald-200"}`}>{t}</div>
                     ))}
                   </div>
-                  <p className="mt-6 font-serif text-2xl">Turn them. Open them. Make them yours.</p>
-                  <p className="mt-2 text-sm text-slate-300/80">hear-aura.vercel.app</p>
+                  <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-widest text-amber-100/85">
+                    <span><span className="mr-2 inline-block h-2 w-2 rounded-full bg-emerald-300" />Free</span>
+                    <span><span className="mr-2 inline-block h-2 w-2 rounded-full bg-amber-300" />Last one</span>
+                    <span><span className="mr-2 inline-block h-2 w-2 rounded-full bg-rose-300" />Taken</span>
+                  </div>
+                  <p className="mt-5 font-serif text-2xl">Walk the room. Pick your table.</p>
+                  <p className="mt-2 text-sm text-amber-100/80">ember-oak-3d.vercel.app</p>
                 </div>
               }
             />
