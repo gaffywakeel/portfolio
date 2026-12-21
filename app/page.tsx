@@ -42,7 +42,7 @@ const SERVICES = [
     title: "Interactive 3D websites",
     body: "Product configurators and showcase sites where 3D helps a buying choice, with price or booking one tap away.",
     stack: ["Three.js", "WebGL", "React Three Fiber", "Next.js"],
-    proof: "Shelf Studio and Floor Finder, live demos",
+    proof: "Shelf Studio, Floor Finder and Aura One, live",
     href: "https://shelf-studio-3d.vercel.app",
   },
   {
@@ -93,6 +93,7 @@ const WORK: {
 }[] = [
   { name: "Shelf Studio 3D", role: "Full room 3D furniture configurator, live price, mobile sheet, saved designs", href: "https://shelf-studio-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#173F35]", glyph: "3D" },
   { name: "Floor Finder 3D", role: "3D apartment selector, open any floor, live availability, compare, guided picks, mobile sheet", href: "https://floor-finder-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#101826]", glyph: "FF" },
+  { name: "Aura One 3D", role: "3D headphone launch page, exploded view, colour and finish choices, sound modes, live price, mobile sheet", href: "https://hear-aura.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#1B1C22]", glyph: "A1" },
   { name: "Finance Reality", role: "20 calculators, 6 tax tools, Simple Mode, saved plans, share graphics, PWA", href: "https://financereality.vercel.app", cats: ["Web", "Design and motion"], tag: "Next.js product", accent: "bg-cobalt", glyph: "FR" },
   { name: "Ledger API", role: "Double entry engine, live demo, docs, append only history, idempotency", href: "https://ledger-api-gaffywakeel.onrender.com", cats: ["Backend"], tag: "Python API", accent: "bg-ink", glyph: "LA" },
   { name: "Webhook Delivery Engine", role: "Signed webhooks, retries, replay, dead letters, SSRF guards, 52 tests", href: "https://github.com/gaffywakeel/webhook-delivery-engine", cats: ["Backend"], tag: "Open source", accent: "bg-[#5B3A8E]", glyph: "WH" },
@@ -440,6 +441,30 @@ export default function Home() {
                   </div>
                   <p className="mt-5 font-serif text-2xl">Tap a floor. Pick a home.</p>
                   <p className="mt-2 text-sm text-amber-100/80">floor-finder-3d.vercel.app</p>
+                </div>
+              }
+            />
+            <Case
+              date="Dec 2026"
+              title="Aura One 3D"
+              body="A product launch page built around one object. Turn the headphones, open them into an exploded view, then design your pair: model, colour, finish, cushions, extras and engraving, with the price following every choice. Sound modes move the rings and EQ bars in the scene, designs save on the device and travel in a share link, and the mobile sheet keeps the product on screen. 7 tests, CI green."
+              tradeoff="Lesson: a launch page should let people touch the product. Every choice shows on the object first, words second."
+              href="https://hear-aura.vercel.app"
+              linkLabel="Try the live 3D launch page"
+              visual={
+                <div className="overflow-hidden rounded-3xl bg-[#0B0E16] p-6 text-white shadow-xl shadow-ink/10">
+                  <p className="font-mono text-xs uppercase tracking-widest text-amber-200">Silence, shaped by you</p>
+                  <div className="mx-auto mt-7 h-36 w-56 rounded-t-full border-[14px] border-b-0 border-[#2A2C36] relative" aria-hidden>
+                    <div className="absolute -left-8 bottom-0 h-24 w-14 rounded-full bg-[#1B1C22] ring-2 ring-amber-200/70" />
+                    <div className="absolute -right-8 bottom-0 h-24 w-14 rounded-full bg-[#1B1C22] ring-2 ring-amber-200/70" />
+                  </div>
+                  <div className="mt-7 flex items-end justify-center gap-1.5" aria-hidden>
+                    {[14, 26, 40, 22, 48, 30, 18, 38, 24, 12].map((h, i) => (
+                      <span key={i} className={`w-2 rounded-full ${i % 3 === 0 ? "bg-amber-200" : "bg-sky-300/70"}`} style={{ height: h }} />
+                    ))}
+                  </div>
+                  <p className="mt-6 font-serif text-2xl">Turn them. Open them. Make them yours.</p>
+                  <p className="mt-2 text-sm text-slate-300/80">hear-aura.vercel.app</p>
                 </div>
               }
             />
