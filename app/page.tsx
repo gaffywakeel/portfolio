@@ -42,7 +42,7 @@ const SERVICES = [
     title: "Interactive 3D websites",
     body: "Product configurators and showcase sites where 3D helps a buying choice, with price or booking one tap away.",
     stack: ["Three.js", "WebGL", "React Three Fiber", "Next.js"],
-    proof: "Shelf Studio 3D, live demo",
+    proof: "Shelf Studio and Floor Finder, live demos",
     href: "https://shelf-studio-3d.vercel.app",
   },
   {
@@ -92,6 +92,7 @@ const WORK: {
   glyph: string;
 }[] = [
   { name: "Shelf Studio 3D", role: "Full room 3D furniture configurator, live price, mobile sheet, saved designs", href: "https://shelf-studio-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#173F35]", glyph: "3D" },
+  { name: "Floor Finder 3D", role: "3D apartment selector, 38 homes, click floors and units, day and dusk, compare, favourites", href: "https://floor-finder-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#6B3410]", glyph: "FF" },
   { name: "Finance Reality", role: "20 calculators, 6 tax tools, Simple Mode, saved plans, share graphics, PWA", href: "https://financereality.vercel.app", cats: ["Web", "Design and motion"], tag: "Next.js product", accent: "bg-cobalt", glyph: "FR" },
   { name: "Ledger API", role: "Double entry engine, live demo, docs, append only history, idempotency", href: "https://ledger-api-gaffywakeel.onrender.com", cats: ["Backend"], tag: "Python API", accent: "bg-ink", glyph: "LA" },
   { name: "Webhook Delivery Engine", role: "Signed webhooks, retries, replay, dead letters, SSRF guards, 52 tests", href: "https://github.com/gaffywakeel/webhook-delivery-engine", cats: ["Backend"], tag: "Open source", accent: "bg-[#5B3A8E]", glyph: "WH" },
@@ -401,6 +402,44 @@ export default function Home() {
                   </div>
                   <p className="mt-6 font-serif text-2xl">Design it. Price it. Share it.</p>
                   <p className="mt-2 text-sm text-emerald-100/80">shelf-studio-3d.vercel.app</p>
+                </div>
+              }
+            />
+            <Case
+              date="Dec 2026"
+              title="Floor Finder 3D"
+              body="A full screen 3D apartment selector for 38 homes. Click a floor, then a unit, and see available, reserved and sold homes in clear colours. Day and dusk views, filters, side by side compare, favourites and share links, with a mobile bottom sheet so the building keeps the screen. 13 tests, CI green."
+              tradeoff="Lesson: picking a home starts with place, not a list. The building is the interface, details come after the tap."
+              href="https://floor-finder-3d.vercel.app"
+              linkLabel="Try the live 3D demo"
+              visual={
+                <div className="overflow-hidden rounded-3xl bg-[#2A1B12] p-6 text-white shadow-xl shadow-ink/10">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="font-mono text-xs uppercase tracking-widest text-amber-200">38 homes, one building</p>
+                    <p className="rounded-full border border-white/25 px-3 py-1 font-mono text-[11px]">Day / Dusk</p>
+                  </div>
+                  <div className="mx-auto mt-6 max-w-[240px] space-y-2" aria-hidden>
+                    {[
+                      ["bg-emerald-300/90", "bg-white/25", "bg-amber-300/90", "bg-white/25"],
+                      ["bg-white/25", "bg-emerald-300/90", "bg-white/25", "bg-rose-300/80"],
+                      ["bg-amber-300/90", "bg-white/25", "bg-emerald-300/90", "bg-white/25"],
+                      ["bg-white/25", "bg-rose-300/80", "bg-white/25", "bg-emerald-300/90"],
+                      ["bg-emerald-300/90", "bg-amber-300/90", "bg-white/25", "bg-white/25"],
+                    ].map((row, r) => (
+                      <div key={r} className="grid grid-cols-4 gap-2">
+                        {row.map((cls, c) => (
+                          <div key={c} className={`h-9 rounded-md ${cls}`} />
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-widest text-amber-100/85">
+                    <span><span className="mr-2 inline-block h-2 w-2 rounded-full bg-emerald-300" />Available</span>
+                    <span><span className="mr-2 inline-block h-2 w-2 rounded-full bg-amber-300" />Reserved</span>
+                    <span><span className="mr-2 inline-block h-2 w-2 rounded-full bg-rose-300" />Sold</span>
+                  </div>
+                  <p className="mt-5 font-serif text-2xl">Tap a floor. Pick a home.</p>
+                  <p className="mt-2 text-sm text-amber-100/80">floor-finder-3d.vercel.app</p>
                 </div>
               }
             />
