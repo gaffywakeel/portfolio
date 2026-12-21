@@ -93,7 +93,7 @@ const WORK: {
 }[] = [
   { name: "Shelf Studio 3D", role: "Full room 3D furniture configurator, live price, mobile sheet, saved designs", href: "https://shelf-studio-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#173F35]", glyph: "3D" },
   { name: "Floor Finder 3D", role: "3D apartment selector, open any floor, live availability, compare, guided picks, mobile sheet", href: "https://floor-finder-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#101826]", glyph: "FF" },
-  { name: "Aura One 3D", role: "3D headphone launch page, exploded view, colour and finish choices, sound modes, live price, mobile sheet", href: "https://hear-aura.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#1B1C22]", glyph: "A1" },
+  { name: "Aura One 3D", role: "3D headphone launch page, real materials, lighting moods, cinematic tour, exploded view, live price, mobile sheet", href: "https://hear-aura.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#1B1C22]", glyph: "A1" },
   { name: "Finance Reality", role: "20 calculators, 6 tax tools, Simple Mode, saved plans, share graphics, PWA", href: "https://financereality.vercel.app", cats: ["Web", "Design and motion"], tag: "Next.js product", accent: "bg-cobalt", glyph: "FR" },
   { name: "Ledger API", role: "Double entry engine, live demo, docs, append only history, idempotency", href: "https://ledger-api-gaffywakeel.onrender.com", cats: ["Backend"], tag: "Python API", accent: "bg-ink", glyph: "LA" },
   { name: "Webhook Delivery Engine", role: "Signed webhooks, retries, replay, dead letters, SSRF guards, 52 tests", href: "https://github.com/gaffywakeel/webhook-delivery-engine", cats: ["Backend"], tag: "Open source", accent: "bg-[#5B3A8E]", glyph: "WH" },
@@ -447,7 +447,7 @@ export default function Home() {
             <Case
               date="Dec 2026"
               title="Aura One 3D"
-              body="A product launch page built around one object. Turn the headphones, open them into an exploded view, then design your pair: model, colour, finish, cushions, extras and engraving, with the price following every choice. Sound modes move the rings and EQ bars in the scene, designs save on the device and travel in a share link, and the mobile sheet keeps the product on screen. 7 tests, CI green."
+              body="A product launch page built around one object. Turn the headphones, open them into an exploded view, then design your pair: model, colour, finish, cushions, extras and engraving, with the price following every choice. Leather, fabric and brushed metal textures are drawn in code, studio softboxes reflect in the shells, and the case, stand and cable join the scene when picked. Lighting moods, a cinematic tour, engraving on the cup and noise particles that fade in silence mode. Designs save on the device and travel in a share link. 7 tests, CI green."
               tradeoff="Lesson: a launch page should let people touch the product. Every choice shows on the object first, words second."
               href="https://hear-aura.vercel.app"
               linkLabel="Try the live 3D launch page"
