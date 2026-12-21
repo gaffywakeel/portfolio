@@ -94,6 +94,7 @@ const WORK: {
   { name: "Shelf Studio 3D", role: "Full room 3D furniture configurator, live price, mobile sheet, saved designs", href: "https://shelf-studio-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#173F35]", glyph: "3D" },
   { name: "Floor Finder 3D", role: "3D apartment selector, open any floor, live availability, compare, guided picks, mobile sheet", href: "https://floor-finder-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#101826]", glyph: "FF" },
   { name: "Ember & Oak 3D", role: "3D restaurant tour with table booking, camera flies to your table, tasting estimate, waitlist, calendar download, mobile sheet", href: "https://ember-oak-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#2A1C11]", glyph: "E&O" },
+  { name: "Quit Sugar", role: "Flutter habit app, 60 second craving SOS, streak ring, melting cube mascot, share cards, on-device, 21 tests", href: "#cases", cats: ["Mobile", "Design and motion"], tag: "Flutter app", accent: "bg-[#0B3D2E]", glyph: "QS" },
   { name: "Finance Reality", role: "20 calculators, 6 tax tools, Simple Mode, saved plans, share graphics, PWA", href: "https://financereality.vercel.app", cats: ["Web", "Design and motion"], tag: "Next.js product", accent: "bg-cobalt", glyph: "FR" },
   { name: "Ledger API", role: "Double entry engine, live demo, docs, append only history, idempotency", href: "https://ledger-api-gaffywakeel.onrender.com", cats: ["Backend"], tag: "Python API", accent: "bg-ink", glyph: "LA" },
   { name: "Webhook Delivery Engine", role: "Signed webhooks, retries, replay, dead letters, SSRF guards, 52 tests", href: "https://github.com/gaffywakeel/webhook-delivery-engine", cats: ["Backend"], tag: "Open source", accent: "bg-[#5B3A8E]", glyph: "WH" },
@@ -466,6 +467,23 @@ export default function Home() {
                   </div>
                   <p className="mt-5 font-serif text-2xl">Walk the room. Pick your table.</p>
                   <p className="mt-2 text-sm text-amber-100/80">ember-oak-3d.vercel.app</p>
+                </div>
+              }
+            />
+            <Case
+              date="Dec 2026"
+              title="Quit Sugar"
+              body="A Flutter habit app built around one moment: the craving. Tap SOS and a 60 second breathing rescue walks you through it with one clear action at a time. A big streak ring, money saved, a sugar cube mascot that melts as your streak grows, a kind slip log that never wipes your progress, milestones, a savings goal and share cards with your real counts. Everything stays on the phone, no account."
+              tradeoff="Lesson: design for the hardest 60 seconds, not the average day. One action per screen, no shame anywhere."
+              visual={
+                <div className="mx-auto max-w-[280px] rounded-[2rem] bg-[#0B3D2E] p-6 text-white shadow-xl shadow-ink/10">
+                  <p className="font-mono text-xs uppercase tracking-widest text-emerald-300">Day 14</p>
+                  <p className="mt-3 font-serif text-3xl leading-tight">Beat the craving in 60 seconds.</p>
+                  <div className="mt-5 grid grid-cols-2 gap-2 text-center text-xs font-medium">
+                    <span className="rounded-xl bg-white/10 py-3">$63 saved</span>
+                    <span className="rounded-xl bg-white/10 py-3">12 beaten</span>
+                  </div>
+                  <p className="mt-4 rounded-2xl bg-[#FF6B4A] py-3 text-center text-sm font-bold">Craving SOS</p>
                 </div>
               }
             />
