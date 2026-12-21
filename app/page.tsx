@@ -1,22 +1,105 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CountUp, HeroLine, Reveal, SectionLabel } from "@/components/ui";
 
 const NAV = [
-  { id: "work", label: "Work index" },
+  { id: "services", label: "Services" },
+  { id: "work", label: "Work" },
   { id: "cases", label: "Case entries" },
   { id: "writing", label: "Writing" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
 
-const WORK = [
-  { year: "2026", name: "Ledger API", role: "Double entry engine, public repo", href: "https://github.com/gaffywakeel/ledger-api" },
-  { year: "2026", name: "Mark Ollin Ltd", role: "Client website, live", href: "https://www.markollinltd.com" },
-  { year: "2023 to now", name: "Fintech payments platform", role: "Flutter and Laravel, Naira and USDT payouts", href: "#cases" },
-  { year: "2026", name: "Offline signature detection", role: "Siamese neural network, final year project", href: "#cases" },
-  { year: "2026", name: "SNAGLINE #1129", role: "Open source, merged, CI green", href: "https://github.com/Under-Research-Labs/SNAGLINE/pull/1129" },
+const SERVICES = [
+  {
+    n: "01",
+    title: "Flutter mobile apps",
+    body: "Wallet, escrow, KYC, payments, statements and everyday product flows. Secure storage, clear states, careful errors.",
+    stack: ["Flutter", "Dart", "Riverpod", "GetX", "Firebase"],
+    proof: "Fintech wallet, 190+ commits",
+    href: "#cases",
+  },
+  {
+    n: "02",
+    title: "Laravel backends",
+    body: "APIs, admin systems, payment flows and audit trails for products that cannot afford quiet mistakes.",
+    stack: ["Laravel", "PHP", "MySQL", "REST APIs", "Queues"],
+    proof: "Payments platform, 351 tests",
+    href: "#cases",
+  },
+  {
+    n: "03",
+    title: "Next.js and Supabase",
+    body: "Fast websites and web apps with auth, database, storage, dashboards and tools people actually finish using.",
+    stack: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind"],
+    proof: "Finance Reality, live product",
+    href: "https://financereality.vercel.app",
+  },
+  {
+    n: "04",
+    title: "Interactive 3D websites",
+    body: "Product configurators and showcase sites where 3D helps a buying choice, with price or booking one tap away.",
+    stack: ["Three.js", "WebGL", "React Three Fiber", "Next.js"],
+    proof: "Shelf Studio 3D, live demo",
+    href: "https://shelf-studio-3d.vercel.app",
+  },
+  {
+    n: "05",
+    title: "Backend systems and APIs",
+    body: "Ledgers, signed webhooks, retries, replay, idempotency and dead letter handling. Boring where it must be.",
+    stack: ["Python", "FastAPI", "SQLite", "Webhooks", "Testing"],
+    proof: "Ledger API and Webhook engine, public",
+    href: "https://github.com/gaffywakeel/webhook-delivery-engine",
+  },
+  {
+    n: "06",
+    title: "Applied machine learning",
+    body: "Document and signature checks, Python models and honest evaluation with false acceptance and rejection rates.",
+    stack: ["Python", "TensorFlow", "Keras", "scikit-learn", "Flask"],
+    proof: "Offline signature detection",
+    href: "#cases",
+  },
+  {
+    n: "07",
+    title: "UI, UX and product design",
+    body: "Designer and developer in one. Clear flows, professional colour, responsive layouts, motion with a job.",
+    stack: ["Figma", "Product design", "Design systems", "Prototyping"],
+    proof: "Mark Ollin and Finance Reality UI",
+    href: "https://www.markollinltd.com",
+  },
+  {
+    n: "08",
+    title: "Motion and animated explainers",
+    body: "Data, business and technical ideas turned into clear animated videos people can follow in seconds.",
+    stack: ["Motion graphics", "Data visualisation", "2D animation", "Storyboards"],
+    proof: "World Cogs on YouTube",
+    href: "https://www.youtube.com/@worldcogs",
+  },
+];
+
+type Category = "All" | "Mobile" | "Web" | "3D" | "Backend" | "ML" | "Design and motion";
+const FILTERS: Category[] = ["All", "Mobile", "Web", "3D", "Backend", "ML", "Design and motion"];
+
+const WORK: {
+  name: string;
+  role: string;
+  href: string;
+  cats: Category[];
+  tag: string;
+  accent: string;
+  glyph: string;
+}[] = [
+  { name: "Shelf Studio 3D", role: "Full room 3D furniture configurator, live price, mobile sheet, saved designs", href: "https://shelf-studio-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#173F35]", glyph: "3D" },
+  { name: "Finance Reality", role: "20 calculators, 6 tax tools, Simple Mode, saved plans, share graphics, PWA", href: "https://financereality.vercel.app", cats: ["Web", "Design and motion"], tag: "Next.js product", accent: "bg-cobalt", glyph: "FR" },
+  { name: "Ledger API", role: "Double entry engine, live demo, docs, append only history, idempotency", href: "https://ledger-api-gaffywakeel.onrender.com", cats: ["Backend"], tag: "Python API", accent: "bg-ink", glyph: "LA" },
+  { name: "Webhook Delivery Engine", role: "Signed webhooks, retries, replay, dead letters, SSRF guards, 52 tests", href: "https://github.com/gaffywakeel/webhook-delivery-engine", cats: ["Backend"], tag: "Open source", accent: "bg-[#5B3A8E]", glyph: "WH" },
+  { name: "Fintech payments platform", role: "Flutter and Laravel, wallet, KYC, escrow, Naira and USDT payouts, 351 tests", href: "#cases", cats: ["Mobile", "Backend"], tag: "Client product", accent: "bg-[#0E6B5C]", glyph: "FP" },
+  { name: "Mark Ollin Ltd", role: "Client website for structural diagnostics, NDT slider, health quiz, blog", href: "https://www.markollinltd.com", cats: ["Web", "Design and motion"], tag: "Client website", accent: "bg-[#8A5A12]", glyph: "MO" },
+  { name: "Offline signature detection", role: "Siamese neural network, offline verdict with similarity score, FAR and FRR", href: "#cases", cats: ["ML"], tag: "Machine learning", accent: "bg-[#7A2E4D]", glyph: "ML" },
+  { name: "World Cogs", role: "Animated economics and business explainers, data stories, motion graphics", href: "https://www.youtube.com/@worldcogs", cats: ["Design and motion"], tag: "Motion", accent: "bg-[#123B63]", glyph: "WC" },
+  { name: "Open source", role: "4 merged PRs across 3 outside projects, tests, reviews and CI checked", href: "https://github.com/gaffywakeel", cats: ["Backend", "Web"], tag: "Merged PRs", accent: "bg-[#334155]", glyph: "OS" },
 ];
 
 const WRITING = [
@@ -38,14 +121,10 @@ const WRITING = [
 ];
 
 function useActiveSection() {
-  const [active, setActive] = useState("work");
+  const [active, setActive] = useState("services");
   useEffect(() => {
     const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-35% 0px -55% 0px" }
     );
     NAV.forEach(({ id }) => {
@@ -59,29 +138,36 @@ function useActiveSection() {
 
 export default function Home() {
   const active = useActiveSection();
+  const [filter, setFilter] = useState<Category>("All");
+  const shown = useMemo(
+    () => (filter === "All" ? WORK : WORK.filter((w) => w.cats.includes(filter))),
+    [filter]
+  );
 
   return (
-    <div className="mx-auto max-w-[1440px] lg:grid lg:grid-cols-[380px_1fr]">
-      {/* Identity rail */}
-      <aside className="border-b border-line bg-white px-6 py-10 sm:px-10 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:border-b-0 lg:border-r lg:px-12 lg:py-14">
+    <div className="mx-auto max-w-[1440px] lg:grid lg:grid-cols-[360px_1fr]">
+      <aside className="border-b border-line bg-white px-6 py-8 sm:px-10 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:border-b-0 lg:border-r lg:px-11 lg:py-12">
         <p className="font-mono text-xs uppercase tracking-[0.22em] text-slate3">Abdulwakeel Abdulgafar</p>
         <p className="mt-4 font-serif text-3xl leading-tight">Software engineer<br />and product designer</p>
         <p className="mt-4 text-sm leading-6 text-slate2">
-          Backend, fintech, Flutter, Laravel, Python and machine learning.
+          Mobile apps, web products, backend systems, 3D sites, ML, design and motion.
         </p>
         <p className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-xs text-ink">
-          <span className="h-2 w-2 rounded-full bg-cobalt" aria-hidden />
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cobalt opacity-60" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-cobalt" />
+          </span>
           Remote, available worldwide
         </p>
 
-        <nav aria-label="Sections" className="mt-10 hidden lg:block">
+        <nav aria-label="Sections" className="mt-9 hidden lg:block">
           <ol className="space-y-3">
             {NAV.map((item, i) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
                   aria-current={active === item.id ? "true" : undefined}
-                  className={`group flex items-center gap-3 font-mono text-sm transition-colors ${
+                  className={`group flex min-h-[28px] items-center gap-3 font-mono text-sm transition-colors ${
                     active === item.id ? "text-cobalt" : "text-slate2 hover:text-ink"
                   }`}
                 >
@@ -93,132 +179,275 @@ export default function Home() {
           </ol>
         </nav>
 
-        <div className="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium lg:mt-auto">
-          <a className="link-draw" href="https://github.com/gaffywakeel" target="_blank" rel="noreferrer">GitHub</a>
-          <a className="link-draw" href="https://www.linkedin.com/in/gaffywakeel" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a className="link-draw" href="https://x.com/gaffywakeel" target="_blank" rel="noreferrer">X</a>
-          <a className="link-draw" href="mailto:abdulgafarwakeel@gmail.com">Email</a>
+        <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium lg:mt-auto">
+          <a className="link-draw py-1" href="https://github.com/gaffywakeel" target="_blank" rel="noreferrer">GitHub</a>
+          <a className="link-draw py-1" href="https://www.linkedin.com/in/gaffywakeel" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a className="link-draw py-1" href="https://x.com/gaffywakeel" target="_blank" rel="noreferrer">X</a>
+          <a className="link-draw py-1" href="mailto:abdulgafarwakeel@gmail.com">Email</a>
         </div>
       </aside>
 
-      <main>
-        {/* Hero */}
-        <section className="relative overflow-hidden px-6 pb-16 pt-14 sm:px-10 lg:px-16 lg:pb-24 lg:pt-24">
+      <main className="min-w-0">
+        <nav aria-label="Sections" className="sticky top-0 z-40 flex gap-2 overflow-x-auto border-b border-line bg-paper/95 px-4 py-3 backdrop-blur lg:hidden">
+          {NAV.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`shrink-0 rounded-full border px-4 py-2.5 text-sm font-semibold ${
+                active === item.id ? "border-cobalt bg-cobalt text-white" : "border-line bg-white text-ink"
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <section className="relative overflow-hidden px-6 pb-14 pt-12 sm:px-10 lg:px-16 lg:pb-20 lg:pt-20">
           <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:grid lg:grid-cols-4">
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="border-l border-line/50" />
-            ))}
+            {[0, 1, 2, 3].map((i) => <div key={i} className="border-l border-line/50" />)}
           </div>
-          <div className="relative">
-            <Reveal>
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-slate3">
-                Portfolio, selected work
-              </p>
-            </Reveal>
-            <h1 className="mt-8 font-serif text-[54px] font-semibold leading-[0.98] tracking-tight sm:text-[84px] lg:text-[104px]">
-              <HeroLine delay={0.05}>Software that</HeroLine>
-              <HeroLine delay={0.16}>holds money</HeroLine>
-              <HeroLine delay={0.27}>
-                <span className="italic text-cobalt">honestly.</span>
-              </HeroLine>
-            </h1>
-            <div className="mt-8 h-1 w-24 bg-cobalt" aria-hidden />
-            <Reveal delay={0.35}>
-              <p className="mt-8 max-w-xl text-lg leading-8 text-slate2">
-                I build fintech apps, AI tools, and open source. Balanced entries, append only history,
-                tests before claims. <span className="font-serif italic text-ink">Proof over promises.</span>
-              </p>
-              <div className="mt-10 flex flex-wrap gap-4">
-                <a href="#work" className="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 hover:bg-cobalt">
-                  See the work
-                </a>
-                <a href="#contact" className="rounded-full border border-line bg-white px-6 py-3 text-sm font-semibold transition-colors hover:border-cobalt hover:text-cobalt">
-                  Start a conversation
-                </a>
+          <div className="relative grid items-center gap-12 xl:grid-cols-[1.15fr_0.85fr]">
+            <div>
+              <Reveal>
+                <p className="font-mono text-xs uppercase tracking-[0.22em] text-slate3">Portfolio, selected work and services</p>
+              </Reveal>
+              <h1 className="mt-7 font-serif text-[46px] font-semibold leading-[1.02] tracking-tight sm:text-[72px] lg:text-[88px]">
+                <HeroLine delay={0.05}>Apps, websites</HeroLine>
+                <HeroLine delay={0.16}>and systems</HeroLine>
+                <HeroLine delay={0.27}><span className="italic text-cobalt">people can trust.</span></HeroLine>
+              </h1>
+              <div className="mt-7 h-1 w-24 bg-cobalt" aria-hidden />
+              <Reveal delay={0.35}>
+                <p className="mt-7 max-w-xl text-lg leading-8 text-slate2">
+                  Flutter and Laravel products, Next.js and Supabase web apps, interactive 3D sites,
+                  backend APIs, applied ML, product design and animated explainers.
+                  <span className="font-serif italic text-ink"> Proof over promises.</span>
+                </p>
+                <div className="mt-9 flex flex-wrap gap-3">
+                  <a href="#services" className="inline-flex min-h-[48px] items-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5 hover:bg-cobalt">
+                    See all services
+                  </a>
+                  <a href="#work" className="inline-flex min-h-[48px] items-center rounded-full border border-line bg-white px-6 py-3 text-sm font-semibold transition-colors hover:border-cobalt hover:text-cobalt">
+                    See the work
+                  </a>
+                  <a href="#contact" className="inline-flex min-h-[48px] items-center rounded-full px-2 py-3 text-sm font-semibold text-cobalt">
+                    Start a conversation ↗
+                  </a>
+                </div>
+              </Reveal>
+            </div>
+
+            <Reveal delay={0.25}>
+              <div className="grid grid-cols-2 gap-3" aria-label="Service lanes">
+                {[
+                  ["Mobile", "Flutter apps", "bg-ink text-white"],
+                  ["Web", "Next.js + Supabase", "bg-white"],
+                  ["3D", "Configurators", "bg-[#173F35] text-white"],
+                  ["Backend", "Laravel + APIs", "bg-white"],
+                  ["ML", "Python models", "bg-white"],
+                  ["Design + motion", "UI and explainers", "bg-cobalt text-white"],
+                ].map(([k, v, cls], i) => (
+                  <a
+                    key={k}
+                    href="#services"
+                    className={`group min-h-[112px] rounded-3xl border border-line p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/10 ${cls} ${i % 2 ? "sm:translate-y-3" : ""}`}
+                  >
+                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] opacity-70">{k}</span>
+                    <span className="mt-3 block font-serif text-xl leading-tight">{v}</span>
+                    <span aria-hidden className="mt-3 block text-lg transition-transform group-hover:translate-x-1">→</span>
+                  </a>
+                ))}
               </div>
             </Reveal>
           </div>
         </section>
 
-        {/* Proof strip */}
-        <section aria-label="Proof" className="border-y border-line bg-white px-6 py-10 sm:px-10 lg:px-16">
+        <div aria-hidden className="overflow-hidden border-y border-line bg-white py-3">
+          <div className="ticker flex w-max gap-8 whitespace-nowrap font-mono text-xs uppercase tracking-[0.2em] text-slate2">
+            {Array.from({ length: 2 }).map((_, dup) => (
+              <span key={dup} className="flex gap-8">
+                {["Flutter", "Laravel", "Next.js", "Supabase", "3D websites", "Python ML", "UI UX design", "Motion graphics", "APIs and webhooks"].map((s) => (
+                  <span key={s}>{s} <span className="text-cobalt">•</span></span>
+                ))}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <section aria-label="Proof" className="border-b border-line bg-white px-6 py-10 sm:px-10 lg:px-16">
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
             {[
-              { v: 3, suffix: "", label: "Product lanes: backend, mobile, ML" },
-              { v: 351, suffix: "", label: "Automated tests, fintech platform" },
-              { v: 190, suffix: "+", label: "Wallet app commits" },
-              { v: 1, suffix: "", label: "Merged open source PR, CI green", pad: 2 },
+              { v: 8, suffix: "", label: "Service lanes, one builder" },
+              { v: 351, suffix: "", label: "Automated tests, payments platform" },
+              { v: 4, suffix: "", label: "Merged open source PRs, 3 projects", pad: 2 },
+              { v: 26, suffix: "", label: "Finance tools live, calculators and tax" },
             ].map((item) => (
               <div key={item.label} className="border-l border-line pl-5">
                 <p className="font-mono text-5xl font-medium tracking-tight lg:text-6xl">
                   <CountUp value={item.v} suffix={item.suffix} pad={item.pad ?? 0} />
                 </p>
-                <p className="mt-3 max-w-[180px] text-sm leading-5 text-slate2">{item.label}</p>
+                <p className="mt-3 max-w-[190px] text-sm leading-5 text-slate2">{item.label}</p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Work index */}
-        <section id="work" className="scroll-mt-8 bg-stage px-6 py-16 text-white sm:px-10 lg:px-16 lg:py-24">
+        <section id="services" className="scroll-mt-20 px-6 py-16 sm:px-10 lg:scroll-mt-8 lg:px-16 lg:py-24">
+          <Reveal>
+            <SectionLabel index="01" title="Services" />
+            <h2 className="mt-5 max-w-3xl font-serif text-4xl leading-tight sm:text-5xl">Everything I can build for you.</h2>
+            <p className="mt-4 max-w-2xl leading-7 text-slate2">
+              Fintech is one proof of correctness, not the whole story. Pick a lane, or bring a product
+              that needs design, app, backend and launch video together.
+            </p>
+          </Reveal>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2">
+            {SERVICES.map((s, i) => (
+              <Reveal key={s.title} delay={(i % 2) * 0.06}>
+                <article className="group flex h-full flex-col rounded-3xl border border-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-cobalt/50 hover:shadow-xl hover:shadow-ink/10 sm:p-7">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="font-mono text-sm text-cobalt">{s.n}</span>
+                    <span aria-hidden className="text-xl text-slate3 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-cobalt">↗</span>
+                  </div>
+                  <h3 className="mt-5 font-serif text-2xl leading-tight">{s.title}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-6 text-slate2">{s.body}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {s.stack.map((t) => (
+                      <span key={t} className="rounded-full bg-paper px-3 py-1 font-mono text-[11px] text-slate2">{t}</span>
+                    ))}
+                  </div>
+                  <a
+                    href={s.href}
+                    target={s.href.startsWith("http") ? "_blank" : undefined}
+                    rel="noreferrer"
+                    className="mt-6 inline-flex min-h-[44px] items-center border-t border-line pt-4 text-sm font-semibold text-cobalt"
+                  >
+                    Proof: {s.proof}
+                  </a>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="mt-6">
+            <p className="rounded-3xl border border-dashed border-cobalt/50 bg-cobalt/5 px-6 py-5 text-sm leading-6 text-slate2">
+              <span className="font-semibold text-ink">Now building:</span> native mobile proof in Swift, Java, C# and C,
+              reusing the Ledger API and Webhook engine. Flutter is the mobile service with shipped proof today,
+              the rest joins this list when each app is built and tested.
+            </p>
+          </Reveal>
+        </section>
+
+        <section id="work" className="scroll-mt-20 bg-stage px-6 py-16 text-white sm:px-10 lg:scroll-mt-8 lg:px-16 lg:py-24">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-mist">Work index</p>
-            <h2 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">Selected work, in order.</h2>
+            <h2 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">Selected work, every lane.</h2>
           </Reveal>
-          <div className="mt-12 border-t border-white/15">
-            {WORK.map((row, i) => (
-              <Reveal key={row.name} delay={i * 0.05}>
-                <a
-                  href={row.href}
-                  target={row.href.startsWith("http") ? "_blank" : undefined}
-                  rel="noreferrer"
-                  className={`group relative grid gap-2 border-b border-white/15 py-6 pl-4 pr-2 transition-colors duration-200 hover:bg-white/[0.06] sm:grid-cols-[130px_1fr_auto] sm:items-center sm:gap-6 ${
-                    i === 0 ? "bg-cobalt/15" : ""
-                  }`}
-                >
-                  {i === 0 && <span aria-hidden className="absolute left-0 top-0 h-full w-1 bg-sky2" />}
-                  <span className="font-mono text-sm text-mist">{row.year}</span>
-                  <span>
-                    <span className="block text-xl font-semibold transition-transform duration-200 group-hover:translate-x-1">{row.name}</span>
-                    <span className="mt-1 block text-sm text-mist">{row.role}</span>
-                  </span>
-                  <span aria-hidden className="hidden text-2xl text-sky2 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 sm:block">↗</span>
-                </a>
-              </Reveal>
+          <div className="mt-9 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Filter work">
+            {FILTERS.map((f) => (
+              <button
+                key={f}
+                type="button"
+                onClick={() => setFilter(f)}
+                aria-pressed={filter === f}
+                className={`min-h-[44px] shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition ${
+                  filter === f ? "border-sky2 bg-sky2 text-ink" : "border-white/25 text-white hover:border-sky2"
+                }`}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 font-mono text-xs text-mist" aria-live="polite">
+            Showing {shown.length} of {WORK.length} projects
+          </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {shown.map((w) => (
+              <a
+                key={w.name}
+                href={w.href}
+                target={w.href.startsWith("http") ? "_blank" : undefined}
+                rel="noreferrer"
+                className="group flex min-h-[220px] flex-col rounded-3xl border border-white/15 bg-white/[0.04] p-6 transition duration-300 hover:-translate-y-1 hover:bg-white/[0.08]"
+              >
+                <span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl font-mono text-sm font-bold text-white ${w.accent}`}>
+                  {w.glyph}
+                </span>
+                <span className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-sky2">{w.tag}</span>
+                <span className="mt-2 text-xl font-semibold leading-snug">{w.name}</span>
+                <span className="mt-2 flex-1 text-sm leading-6 text-mist">{w.role}</span>
+                <span className="mt-5 text-sm font-semibold text-sky2">Open proof <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
+              </a>
             ))}
           </div>
         </section>
 
-        {/* Cases */}
-        <section id="cases" className="scroll-mt-8 px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
-          <Reveal><SectionLabel index="01" title="Case entries" /></Reveal>
+        <section id="cases" className="scroll-mt-20 px-6 py-16 sm:px-10 lg:scroll-mt-8 lg:px-16 lg:py-24">
+          <Reveal><SectionLabel index="02" title="Case entries" /></Reveal>
           <div className="mt-12 space-y-20">
             <Case
               date="Dec 2026"
-              title="Ledger API"
-              body="A double entry ledger engine in Python and FastAPI. Balanced entries only, mixed currency rejected, integer minor units, append only history with reversals, idempotency keys, balances derived from entries."
-              tradeoff="Tradeoff: correctness over features. Persistence and deployment come after the core proves itself in tests."
-              href="https://github.com/gaffywakeel/ledger-api"
-              linkLabel="View repository"
+              title="Shelf Studio 3D"
+              body="A full room 3D furniture configurator. Drag to walk around, change size, finish, layout, handles and lighting, watch the price update live, save designs and share a design link. Built mobile first with a bottom sheet so the room gets the screen."
+              tradeoff="Lesson: 3D must help a buying choice. Price and quote stay one tap away, phone version stays simple."
+              href="https://shelf-studio-3d.vercel.app"
+              linkLabel="Try the live 3D demo"
               visual={
-                <div className="rounded-2xl bg-stage p-6 font-mono text-sm leading-7 text-mist shadow-xl shadow-ink/10">
+                <div className="overflow-hidden rounded-3xl bg-[#173F35] p-6 text-white shadow-xl shadow-ink/10">
+                  <p className="font-mono text-xs uppercase tracking-widest text-emerald-200">Live 3D room</p>
+                  <div className="mt-6 grid grid-cols-4 gap-2" aria-hidden>
+                    {Array.from({ length: 12 }).map((_, i) => (
+                      <div key={i} className={`h-14 rounded-lg ${i % 3 === 0 ? "bg-amber-200/90" : i % 3 === 1 ? "bg-white/25" : "bg-emerald-300/50"}`} />
+                    ))}
+                  </div>
+                  <p className="mt-6 font-serif text-2xl">Design it. Price it. Share it.</p>
+                  <p className="mt-2 text-sm text-emerald-100/80">shelf-studio-3d.vercel.app</p>
+                </div>
+              }
+            />
+            <Case
+              date="Dec 2026"
+              title="Finance Reality"
+              body="A global finance tools product. 20 calculators, 6 country tax calculators from official sources, Simple Mode with one plain question at a time, saved plans on device, clean share graphics and offline PWA support."
+              tradeoff="Lesson: layman first. Answer first, hard details hidden, currency honest per country."
+              href="https://financereality.vercel.app"
+              linkLabel="Visit live product"
+              visual={
+                <div className="rounded-3xl bg-ink p-6 text-white shadow-xl shadow-ink/10">
+                  <p className="font-mono text-xs uppercase tracking-widest text-sky2">See the real number</p>
+                  <p className="mt-5 font-serif text-4xl leading-tight">$3,000 card.<br />$75 a month.</p>
+                  <p className="mt-3 text-mist">Interest cost, in plain words, before you commit.</p>
+                  <div className="mt-6 h-2 overflow-hidden rounded-full bg-white/15" aria-hidden>
+                    <div className="h-full w-2/3 rounded-full bg-sky2" />
+                  </div>
+                </div>
+              }
+            />
+            <Case
+              date="Dec 2026"
+              title="Ledger API and Webhook engine"
+              body="Two public backend systems. A double entry ledger with balanced entries, append only history, reversals and idempotency, live with docs and a landing page. A webhook engine with signing, retries, replay, dead letters and SSRF guards."
+              tradeoff="Tradeoff: correctness over features. Tests and honest limits before claims."
+              href="https://ledger-api-gaffywakeel.onrender.com"
+              linkLabel="Open live Ledger demo"
+              visual={
+                <div className="rounded-3xl bg-stage p-6 font-mono text-sm leading-7 text-mist shadow-xl shadow-ink/10">
                   <p><span className="text-sky2">POST</span> /entries</p>
                   <p className="text-white">debit&nbsp;&nbsp;cash&nbsp;&nbsp;&nbsp;&nbsp;10000</p>
                   <p className="text-white">credit&nbsp;revenue&nbsp;10000</p>
                   <p className="mt-3 text-emerald-300">balanced, appended, idempotent</p>
-                  <p>6 tests passed</p>
+                  <p>webhooks signed, retried, replayable</p>
                 </div>
               }
             />
             <Case
               date="2026"
               title="Mark Ollin Ltd"
-              body="Designed and built the website for a structural diagnostics and NDT engineering firm. Interactive NDT before and after slider, structural health quiz, service pillars, and a conversion focused contact flow built on trust."
+              body="Designed and built the website for a structural diagnostics and NDT engineering firm. Interactive NDT before and after slider, structural health quiz, service pages, blog and a conversion focused contact flow built on trust."
               tradeoff="Tradeoff: engineering credibility over decoration. Every section answers one client fear."
               href="https://www.markollinltd.com"
               linkLabel="Visit live site"
               visual={
-                <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-xl shadow-ink/10">
+                <div className="overflow-hidden rounded-3xl border border-line bg-white shadow-xl shadow-ink/10">
                   <div className="flex items-center gap-2 border-b border-line px-5 py-3">
                     <span className="h-2.5 w-2.5 rounded-full bg-line" /><span className="h-2.5 w-2.5 rounded-full bg-line" /><span className="h-2.5 w-2.5 rounded-full bg-cobalt" />
                     <span className="ml-3 font-mono text-xs text-slate3">markollinltd.com</span>
@@ -264,7 +493,7 @@ export default function Home() {
               body="Final year project. A Siamese neural network compares a reference signature with a questioned one, fully offline, and returns a verdict with a similarity score. Evaluated with false acceptance and false rejection rates."
               tradeoff="Tradeoff: honest evaluation over a headline number. Metrics publish only from one clean documented run."
               visual={
-                <div className="rounded-2xl border border-line bg-white p-6 shadow-xl shadow-ink/10">
+                <div className="rounded-3xl border border-line bg-white p-6 shadow-xl shadow-ink/10">
                   <div className="grid grid-cols-2 gap-4">
                     <div className="rounded-xl bg-paper p-4">
                       <p className="font-mono text-xs uppercase tracking-widest text-slate3">Reference</p>
@@ -283,9 +512,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Writing */}
-        <section id="writing" className="scroll-mt-8 border-t border-line bg-white px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
-          <Reveal><SectionLabel index="02" title="Writing" /></Reveal>
+        <section id="writing" className="scroll-mt-20 border-t border-line bg-white px-6 py-16 sm:px-10 lg:scroll-mt-8 lg:px-16 lg:py-24">
+          <Reveal><SectionLabel index="03" title="Writing" /></Reveal>
           <div className="mt-10">
             {WRITING.map((post) => (
               <Reveal key={post.href}>
@@ -298,16 +526,15 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Experience */}
-        <section id="experience" className="scroll-mt-8 px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
-          <Reveal><SectionLabel index="03" title="Experience" /></Reveal>
-          <div className="mt-10 space-y-0">
+        <section id="experience" className="scroll-mt-20 px-6 py-16 sm:px-10 lg:scroll-mt-8 lg:px-16 lg:py-24">
+          <Reveal><SectionLabel index="04" title="Experience" /></Reveal>
+          <div className="mt-10">
             {[
-              ["2023 to now", "Freelance software developer", "Remote. Fintech, web and mobile products for clients."],
+              ["2023 to now", "Freelance software developer", "Remote. Mobile, web, backend, 3D and ML products for clients."],
               ["2025", "Web developer, Electryte Solar", "Contract."],
               ["2022 to now", "Software developer and product designer, Smart Edge Hub", "Remote. Product design and engineering."],
               ["2021 to 2022", "Frontend developer, Smart Edge Hub", "Interfaces and product builds."],
-              ["2022 to 2026", "B.Sc. Computer Science, Federal University Oye-Ekiti", "Final year. Machine learning research project."],
+              ["2022 to 2027", "B.Sc. Computer Science, Federal University Oye-Ekiti", "Final year, graduating Feb 2027. Machine learning research project."],
             ].map(([when, role, note]) => (
               <Reveal key={role}>
                 <div className="grid gap-1 border-b border-line py-6 sm:grid-cols-[160px_1fr] sm:gap-6">
@@ -323,13 +550,13 @@ export default function Home() {
 
           <Reveal className="mt-14">
             <h3 className="font-serif text-3xl">How I work</h3>
-            <div className="mt-6 grid gap-6 sm:grid-cols-3">
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {[
-                ["Tests first", "Money code gets tests before features. Claims match evidence."],
+                ["Proof first", "Live demos, public code, tests and honest limits. Claims match evidence."],
                 ["Plain writing", "Natural words, clear tradeoffs, no hype in reports or pull requests."],
                 ["Ship in slices", "One working slice at a time, deployed, tested, then the next."],
               ].map(([title, note]) => (
-                <div key={title} className="rounded-2xl border border-line bg-white p-6">
+                <div key={title} className="rounded-3xl border border-line bg-white p-6">
                   <p className="font-semibold">{title}</p>
                   <p className="mt-2 text-sm leading-6 text-slate2">{note}</p>
                 </div>
@@ -338,30 +565,33 @@ export default function Home() {
           </Reveal>
         </section>
 
-        {/* Contact */}
-        <section id="contact" className="scroll-mt-8 px-6 pb-16 sm:px-10 lg:px-16 lg:pb-24">
+        <section id="contact" className="scroll-mt-20 px-6 pb-16 sm:px-10 lg:scroll-mt-8 lg:px-16 lg:pb-24">
           <Reveal>
-            <div className="rounded-3xl bg-ink px-8 py-14 text-white sm:px-12">
+            <div className="rounded-3xl bg-ink px-6 py-12 text-white sm:px-12 sm:py-14">
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-mist">Contact</p>
               <h2 className="mt-5 max-w-2xl font-serif text-4xl leading-tight sm:text-5xl">
-                Building something that has to be correct?
+                Need an app, website, system or explainer?
               </h2>
               <p className="mt-5 max-w-xl leading-7 text-mist">
-                Backend, fintech, Flutter, or an AI tool with real evaluation. Remote, available worldwide.
+                Flutter, Laravel, Next.js, Supabase, 3D, backend APIs, ML, product design or motion.
+                Remote, available worldwide. Tell me what you are building.
               </p>
-              <div className="mt-9 flex flex-wrap gap-4">
-                <a href="mailto:abdulgafarwakeel@gmail.com" className="rounded-full bg-cobalt px-6 py-3 text-sm font-semibold transition-transform duration-200 hover:-translate-y-0.5">
+              <div className="mt-9 flex flex-wrap gap-3">
+                <a href="mailto:abdulgafarwakeel@gmail.com" className="inline-flex min-h-[48px] items-center break-all rounded-full bg-cobalt px-6 py-3 text-sm font-semibold transition-transform duration-200 hover:-translate-y-0.5">
                   abdulgafarwakeel@gmail.com
                 </a>
-                <a href="https://www.linkedin.com/in/gaffywakeel" target="_blank" rel="noreferrer" className="rounded-full border border-white/30 px-6 py-3 text-sm font-semibold transition-colors hover:border-sky2 hover:text-sky2">
+                <a href="https://www.linkedin.com/in/gaffywakeel" target="_blank" rel="noreferrer" className="inline-flex min-h-[48px] items-center rounded-full border border-white/30 px-6 py-3 text-sm font-semibold transition-colors hover:border-sky2 hover:text-sky2">
                   LinkedIn
+                </a>
+                <a href="https://github.com/gaffywakeel" target="_blank" rel="noreferrer" className="inline-flex min-h-[48px] items-center rounded-full border border-white/30 px-6 py-3 text-sm font-semibold transition-colors hover:border-sky2 hover:text-sky2">
+                  GitHub
                 </a>
               </div>
             </div>
           </Reveal>
           <footer className="mt-10 flex flex-wrap justify-between gap-3 font-mono text-xs text-slate3">
             <span>Abdulwakeel Abdulgafar</span>
-            <span>Built with Next.js, no heavy 3D</span>
+            <span>gaffywakeel.vercel.app</span>
           </footer>
         </section>
       </main>
@@ -370,37 +600,26 @@ export default function Home() {
 }
 
 function Case({
-  date,
-  title,
-  body,
-  tradeoff,
-  href,
-  linkLabel,
-  visual,
+  date, title, body, tradeoff, href, linkLabel, visual,
 }: {
-  date: string;
-  title: string;
-  body: string;
-  tradeoff: string;
-  href?: string;
-  linkLabel?: string;
-  visual: React.ReactNode;
+  date: string; title: string; body: string; tradeoff: string;
+  href?: string; linkLabel?: string; visual: React.ReactNode;
 }) {
   return (
     <Reveal>
-      <article className="grid gap-8 lg:grid-cols-[120px_1fr_1fr] lg:gap-10">
+      <article className="grid gap-8 lg:grid-cols-[110px_1fr_1fr] lg:gap-10">
         <p className="font-mono text-sm text-slate3">{date}</p>
-        <div>
+        <div className="min-w-0">
           <h3 className="font-serif text-3xl leading-tight">{title}</h3>
           <p className="mt-4 leading-7 text-slate2">{body}</p>
           <p className="mt-4 border-l-2 border-cobalt pl-4 text-sm leading-6 text-ink">{tradeoff}</p>
           {href && (
-            <a href={href} target="_blank" rel="noreferrer" className="link-draw mt-5 inline-block text-sm font-semibold text-cobalt">
+            <a href={href} target="_blank" rel="noreferrer" className="link-draw mt-5 inline-flex min-h-[44px] items-center text-sm font-semibold text-cobalt">
               {linkLabel} ↗
             </a>
           )}
         </div>
-        <div>{visual}</div>
+        <div className="min-w-0">{visual}</div>
       </article>
     </Reveal>
   );

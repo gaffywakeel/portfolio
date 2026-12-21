@@ -4,7 +4,9 @@
 @tailwind utilities;
 
 html { scroll-behavior: smooth; }
-body { background: #F7F9FC; color: #0F1B2D; }
+body { background: #F7F9FC; color: #0F1B2D; overflow-x: hidden; }
+.ticker { animation: ticker 28s linear infinite; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 ::selection { background: #175CD3; color: #fff; }
 
 .link-draw {

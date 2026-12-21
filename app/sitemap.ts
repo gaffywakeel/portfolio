@@ -1,4 +1,4 @@
 import type { MetadataRoute } from "next";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: "https://portfolio-gaffywakeels-projects.vercel.app", lastModified: new Date(), changeFrequency: "weekly", priority: 1 }];
+  return [{ url: "https://gaffywakeel.vercel.app", lastModified: new Date(), changeFrequency: "weekly", priority: 1 }];
 }

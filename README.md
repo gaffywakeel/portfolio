@@ -22,6 +22,6 @@ Open http://localhost:3000
 
 ## Notes
 
-- No heavy 3D. Light motion only, reduced motion respected.
-- Not deployed publicly yet. No domain purchased.
+- Portfolio itself uses light motion, reduced motion respected. 3D work is shown through live demos like Shelf Studio.
+- Live at https://gaffywakeel.vercel.app. No custom domain purchased yet.
 - Content rules: fintech work described generically, signature metrics only from a clean documented evaluation.
