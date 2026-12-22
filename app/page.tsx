@@ -102,7 +102,7 @@ const WORK: {
   { name: "Mark Ollin Ltd", role: "Client website for structural diagnostics, NDT slider, health quiz, blog", href: "https://www.markollinltd.com", cats: ["Web", "Design and motion"], tag: "Client website", accent: "bg-[#8A5A12]", glyph: "MO" },
   { name: "Offline signature detection", role: "Siamese neural network, offline verdict with similarity score, FAR and FRR", href: "#cases", cats: ["ML"], tag: "Machine learning", accent: "bg-[#7A2E4D]", glyph: "ML" },
   { name: "World Cogs", role: "Animated economics and business explainers, data stories, motion graphics", href: "https://www.youtube.com/@worldcogs", cats: ["Design and motion"], tag: "Motion", accent: "bg-[#123B63]", glyph: "WC" },
-  { name: "Open source", role: "4 merged PRs across 3 outside projects, tests, reviews and CI checked", href: "https://github.com/gaffywakeel", cats: ["Backend", "Web"], tag: "Merged PRs", accent: "bg-[#334155]", glyph: "OS" },
+  { name: "Open source", role: "5 merged PRs across 3 outside projects, tests, reviews and CI checked", href: "https://github.com/gaffywakeel", cats: ["Backend", "Web"], tag: "Merged PRs", accent: "bg-[#334155]", glyph: "OS" },
 ];
 
 const WRITING = [
@@ -282,7 +282,7 @@ export default function Home() {
             {[
               { v: 8, suffix: "", label: "Service lanes, one builder" },
               { v: 351, suffix: "", label: "Automated tests, payments platform" },
-              { v: 4, suffix: "", label: "Merged open source PRs, 3 projects", pad: 2 },
+              { v: 5, suffix: "", label: "Merged open source PRs, 3 projects", pad: 2 },
               { v: 26, suffix: "", label: "Finance tools live, calculators and tax" },
             ].map((item) => (
               <div key={item.label} className="border-l border-line pl-5">
