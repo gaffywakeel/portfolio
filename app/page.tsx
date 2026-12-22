@@ -95,6 +95,7 @@ const WORK: {
   { name: "Floor Finder 3D", role: "3D apartment selector, open any floor, live availability, compare, guided picks, mobile sheet", href: "https://floor-finder-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#101826]", glyph: "FF" },
   { name: "Ember & Oak 3D", role: "3D restaurant tour with table booking, camera flies to your table, tasting estimate, waitlist, calendar download, mobile sheet", href: "https://ember-oak-3d.vercel.app", cats: ["3D", "Web", "Design and motion"], tag: "3D website", accent: "bg-[#2A1C11]", glyph: "E&O" },
   { name: "Quit Sugar", role: "Flutter habit app, 60 second craving SOS, streak ring, melting cube mascot, share cards, on-device, 21 tests", href: "#cases", cats: ["Mobile", "Design and motion"], tag: "Flutter app", accent: "bg-[#0B3D2E]", glyph: "QS" },
+  { name: "Cove Wallet", role: "Flutter testnet crypto wallet demo, send and receive test coins, swap fee, admin dashboard, Node backend", href: "#cases", cats: ["Mobile", "Backend"], tag: "Flutter app", accent: "bg-[#062A3A]", glyph: "CW" },
   { name: "Finance Reality", role: "20 calculators, 6 tax tools, Simple Mode, saved plans, share graphics, PWA", href: "https://financereality.vercel.app", cats: ["Web", "Design and motion"], tag: "Next.js product", accent: "bg-cobalt", glyph: "FR" },
   { name: "Ledger API", role: "Double entry engine, live demo, docs, append only history, idempotency", href: "https://ledger-api-gaffywakeel.onrender.com", cats: ["Backend"], tag: "Python API", accent: "bg-ink", glyph: "LA" },
   { name: "Webhook Delivery Engine", role: "Signed webhooks, retries, replay, dead letters, SSRF guards, 52 tests", href: "https://github.com/gaffywakeel/webhook-delivery-engine", cats: ["Backend"], tag: "Open source", accent: "bg-[#5B3A8E]", glyph: "WH" },
@@ -484,6 +485,23 @@ export default function Home() {
                     <span className="rounded-xl bg-white/10 py-3">12 beaten</span>
                   </div>
                   <p className="mt-4 rounded-2xl bg-[#FF6B4A] py-3 text-center text-sm font-bold">Craving SOS</p>
+                </div>
+              }
+            />
+            <Case
+              date="Dec 2026"
+              title="Cove Wallet"
+              body="A testnet crypto wallet demo with its own design. Create a demo wallet, hold tBTC, tETH and tUSDT, send with a fee estimate and confirmation state, receive from a faucet, swap coins with a clear 0.8 percent fee, and watch that fee land in an admin dashboard with users, volume and a seven day fee chart. A small Node backend shows the API shape behind it. Test coins only, no real keys and no real money."
+              tradeoff="Lesson: learn the money product on testnet first. Revenue, admin and safety are part of the design from day one."
+              visual={
+                <div className="mx-auto max-w-[280px] rounded-[2rem] bg-[#062A3A] p-6 text-white shadow-xl shadow-ink/10">
+                  <p className="font-mono text-xs uppercase tracking-widest text-teal-300">Testnet demo</p>
+                  <p className="mt-3 font-serif text-3xl leading-tight">Send test coins. Zero risk.</p>
+                  <div className="mt-5 grid grid-cols-2 gap-2 text-center text-xs font-medium">
+                    <span className="rounded-xl bg-white/10 py-3">tBTC, tETH, tUSDT</span>
+                    <span className="rounded-xl bg-white/10 py-3">0.8% swap fee</span>
+                  </div>
+                  <p className="mt-4 rounded-2xl bg-[#22D3C5] py-3 text-center text-sm font-bold text-[#062A3A]">Admin dashboard inside</p>
                 </div>
               }
             />
