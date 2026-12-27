@@ -97,13 +97,13 @@ const WORK: {
   { name: "Quit Sugar", role: "Flutter habit app, 60 second craving SOS, streak ring, melting cube mascot, share cards, on-device, 21 tests", href: "#cases", cats: ["Mobile", "Design and motion"], tag: "Flutter app", accent: "bg-[#0B3D2E]", glyph: "QS" },
   { name: "Cove Wallet", role: "Flutter testnet crypto wallet demo, send and receive test coins, swap fee, admin dashboard, Node backend", href: "#cases", cats: ["Mobile", "Backend"], tag: "Flutter app", accent: "bg-[#062A3A]", glyph: "CW" },
   { name: "Finance Reality", role: "20 calculators, 6 tax tools, Simple Mode, saved plans, share graphics, PWA", href: "https://financereality.vercel.app", cats: ["Web", "Design and motion"], tag: "Next.js product", accent: "bg-cobalt", glyph: "FR" },
-  { name: "Ledger API", role: "Double entry engine, live demo, docs, append only history, idempotency, 42 tests", href: "https://ledger-api-gaffywakeel.onrender.com", cats: ["Backend"], tag: "Python API", accent: "bg-ink", glyph: "LA" },
-  { name: "Webhook Delivery Engine", role: "Signed webhooks, retries, replay, dead letters, SSRF guards, 90 tests", href: "https://github.com/gaffywakeel/webhook-delivery-engine", cats: ["Backend"], tag: "Open source", accent: "bg-[#5B3A8E]", glyph: "WH" },
+  { name: "Ledger API", role: "Double entry engine, live demo, docs, append only history, idempotency, 53 tests", href: "https://ledger-api-gaffywakeel.onrender.com", cats: ["Backend"], tag: "Python API", accent: "bg-ink", glyph: "LA" },
+  { name: "Webhook Delivery Engine", role: "Signed webhooks, retries, replay, dead letters, SSRF guards, 101 tests", href: "https://github.com/gaffywakeel/webhook-delivery-engine", cats: ["Backend"], tag: "Open source", accent: "bg-[#5B3A8E]", glyph: "WH" },
   { name: "Fintech payments platform", role: "Flutter and Laravel, wallet, KYC, escrow, Naira and USDT payouts, 351 tests", href: "#cases", cats: ["Mobile", "Backend"], tag: "Client product", accent: "bg-[#0E6B5C]", glyph: "FP" },
   { name: "Mark Ollin Ltd", role: "Client website for structural diagnostics, NDT slider, health quiz, blog", href: "https://www.markollinltd.com", cats: ["Web", "Design and motion"], tag: "Client website", accent: "bg-[#8A5A12]", glyph: "MO" },
   { name: "Offline signature detection", role: "Siamese neural network, offline verdict with similarity score, FAR and FRR", href: "#cases", cats: ["ML"], tag: "Machine learning", accent: "bg-[#7A2E4D]", glyph: "ML" },
   { name: "World Cogs", role: "Animated economics and business explainers, data stories, motion graphics", href: "https://www.youtube.com/@worldcogs", cats: ["Design and motion"], tag: "Motion", accent: "bg-[#123B63]", glyph: "WC" },
-  { name: "Open source", role: "7 merged PRs across 3 outside projects, tests, reviews and CI checked", href: "https://github.com/gaffywakeel", cats: ["Backend", "Web"], tag: "Merged PRs", accent: "bg-[#334155]", glyph: "OS" },
+  { name: "Open source", role: "9 merged PRs across 4 outside projects, tests, reviews and CI checked", href: "https://github.com/gaffywakeel", cats: ["Backend", "Web"], tag: "Merged PRs", accent: "bg-[#334155]", glyph: "OS" },
 ];
 
 const WRITING = [
@@ -526,7 +526,7 @@ export default function Home() {
             <Case
               date="Dec 2026"
               title="Ledger API and Webhook engine"
-              body="Two public backend systems. A double entry ledger with balanced entries, append only history, reversals and idempotency, live with docs and a landing page, 42 tests. A webhook engine with signing, retries, replay, dead letters and SSRF guards, 90 tests."
+              body="Two public backend systems. A double entry ledger with balanced entries, append only history, reversals and idempotency, live with docs and a landing page, 53 tests. A webhook engine with signing, retries, replay, dead letters and SSRF guards, 101 tests."
               tradeoff="Tradeoff: correctness over features. Tests and honest limits before claims."
               href="https://ledger-api-gaffywakeel.onrender.com"
               linkLabel="Open live Ledger demo"
