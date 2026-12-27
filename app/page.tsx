@@ -283,7 +283,7 @@ export default function Home() {
             {[
               { v: 8, suffix: "", label: "Service lanes, one builder" },
               { v: 351, suffix: "", label: "Automated tests, payments platform" },
-              { v: 7, suffix: "", label: "Merged open source PRs, 3 projects", pad: 2 },
+              { v: 9, suffix: "", label: "Merged open source PRs, 4 projects", pad: 2 },
               { v: 26, suffix: "", label: "Finance tools live, calculators and tax" },
             ].map((item) => (
               <div key={item.label} className="border-l border-line pl-5">
@@ -526,7 +526,7 @@ export default function Home() {
             <Case
               date="Dec 2026"
               title="Ledger API and Webhook engine"
-              body="Two public backend systems. A double entry ledger with balanced entries, append only history, reversals and idempotency, live with docs and a landing page, 53 tests. A webhook engine with signing, retries, replay, dead letters and SSRF guards, 101 tests."
+              body="Two public backend systems. A double entry ledger with balanced entries, append only history, reversals, idempotency, API key scopes, pagination, trial balance totals and account and date filters, 53 tests, with a live demo, docs and landing page. A webhook engine with signing, retries, replay, dead letters and SSRF guards, 101 tests."
               tradeoff="Tradeoff: correctness over features. Tests and honest limits before claims."
               href="https://ledger-api-gaffywakeel.onrender.com"
               linkLabel="Open live Ledger demo"
